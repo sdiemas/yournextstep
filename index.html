@@ -10,17 +10,22 @@
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --black:      #0a0a0a;
-            --near-black: #111111;
-            --dark:       #1a1a1a;
-            --mid:        #555555;
-            --mid-light:  #888888;
-            --light:      #bbbbbb;
-            --near-white: #e8e8e8;
-            --pure-white: #ffffff;
-            --accent:     #c8b89a;
+            --black:      #120a0e;
+            --near-black: #1a0f15;
+            --dark:       #241218;
+            --mid:        #7a5060;
+            --mid-light:  #b08090;
+            --light:      #d4a8b8;
+            --near-white: #f5e8ee;
+            --pure-white: #fff5f8;
+            --accent:     #e8a0b4;
+            --accent-deep:#c4607a;
+            --accent-soft:#f2c4d0;
+            --blush:      #fce8ef;
+            --rose:       #e07090;
             --font-display: 'Cormorant Garamond', Georgia, serif;
             --font-body:    'DM Sans', sans-serif;
+            --font-script:  'Dancing Script', cursive;
             --nav-h:        72px;
             --ease:         cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -48,13 +53,13 @@
             transition: background 0.5s var(--ease), box-shadow 0.5s var(--ease);
         }
         nav.scrolled {
-            background: rgba(10,10,10,0.9);
+            background: rgba(18,10,14,0.92);
             backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-            box-shadow: 0 1px 0 rgba(255,255,255,0.05);
+            box-shadow: 0 1px 0 rgba(232,160,180,0.08);
         }
         .logo {
             font-family: var(--font-display); font-size: clamp(1.1rem,2.5vw,1.4rem);
-            font-weight: 400; font-style: italic; color: var(--pure-white); letter-spacing: 2px;
+            font-weight: 400; font-style: italic; color: var(--accent-soft); letter-spacing: 2px;
         }
         .nav-links { display: flex; list-style: none; gap: 2.5rem; }
         .nav-links a {
@@ -84,13 +89,33 @@
             position: absolute; inset: 0;
             background-image: url('https://images.unsplash.com/photo-1565793850823-4792e0ed63e3?w=1600');
             background-size: cover; background-position: center;
-            opacity: 0.12; filter: grayscale(100%);
+            opacity: 0.08; filter: grayscale(40%) sepia(30%);
             animation: heroZoom 20s ease-in-out infinite alternate;
         }
+        /* Pink particle glow blobs */
+        .hero-blobs {
+            position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+        }
+        .blob {
+            position: absolute; border-radius: 50%;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.07; animation: blobFloat 12s ease-in-out infinite alternate;
+        }
+        .blob-1 { width: 500px; height: 500px; top: -100px; left: -120px; animation-delay: 0s; }
+        .blob-2 { width: 350px; height: 350px; bottom: -80px; right: -80px; animation-delay: -5s; opacity: 0.05; }
+        .blob-3 { width: 250px; height: 250px; top: 50%; left: 60%; animation-delay: -8s; opacity: 0.06; }
+        @keyframes blobFloat { from { transform: scale(1) translate(0,0); } to { transform: scale(1.2) translate(30px,-20px); } }
         @keyframes heroZoom { from { transform: scale(1.05); } to { transform: scale(1.12); } }
+
         .hero-gradient {
             position: absolute; inset: 0;
             background: radial-gradient(ellipse 80% 60% at 50% 60%, transparent 0%, var(--black) 70%);
+        }
+        /* Pink shimmer line */
+        .hero-shimmer {
+            position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.4;
         }
         .content { position: relative; z-index: 2; max-width: 740px; text-align: center; padding: 0 20px; }
         .hero-eyebrow {
@@ -117,23 +142,26 @@
             display: inline-block; padding: 0.9rem 2.8rem; background: transparent;
             color: var(--near-white); text-decoration: none; font-size: 0.78rem;
             letter-spacing: 3px; text-transform: uppercase; font-weight: 400;
-            border: 1px solid rgba(255,255,255,0.25); transition: all 0.4s var(--ease);
+            border: 1px solid rgba(232,160,180,0.35); transition: all 0.4s var(--ease);
             position: relative; overflow: hidden;
         }
         .btn::before {
-            content: ''; position: absolute; inset: 0; background: var(--accent);
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--accent-deep), var(--rose));
             transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease); z-index: -1;
         }
-        .btn:hover { color: var(--black); border-color: var(--accent); }
+        .btn:hover { color: var(--pure-white); border-color: var(--rose); }
         .btn:hover::before { transform: scaleX(1); }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* ── DIVIDER ── */
+        .section-divider {
+            position: absolute; top: 0; left: 5%; right: 5%; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(232,160,180,0.25), transparent);
+        }
+
         /* ── ABOUT ── */
         .about-us { padding: clamp(5rem,12vw,9rem) 5%; background: var(--near-black); position: relative; }
-        .about-us::before {
-            content: ''; position: absolute; top: 0; left: 5%; right: 5%; height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(200,184,154,0.2), transparent);
-        }
         .main-content { max-width: 1160px; margin: 0 auto; }
         .title-wrapper { text-align: center; margin-bottom: 5rem; }
         .section-eyebrow { display: block; font-size: 0.68rem; letter-spacing: 5px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
@@ -142,49 +170,135 @@
         .birthday-text::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 50%; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
         .container { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
         .image-content { position: relative; }
-        .image-content::before { content: ''; position: absolute; top: -12px; left: -12px; right: 12px; bottom: 12px; border: 1px solid rgba(200,184,154,0.15); border-radius: 12px; pointer-events: none; }
-        .image-content img { width: 100%; border-radius: 12px; display: block; position: relative; z-index: 1; filter: grayscale(20%) contrast(1.05); transition: filter 0.6s ease; }
-        .image-content:hover img { filter: grayscale(0%) contrast(1.08); }
-        .text-description { border-left: 1px solid rgba(200,184,154,0.4); padding-left: 2.5rem; }
+        .image-content::before {
+            content: ''; position: absolute; top: -12px; left: -12px; right: 12px; bottom: 12px;
+            border: 1px solid rgba(232,160,180,0.18); border-radius: 12px; pointer-events: none;
+        }
+        .image-content img { width: 100%; border-radius: 12px; display: block; position: relative; z-index: 1; filter: grayscale(10%) contrast(1.05) sepia(10%); transition: filter 0.6s ease; }
+        .image-content:hover img { filter: grayscale(0%) contrast(1.08) sepia(0%); }
+        .text-description { border-left: 1px solid rgba(232,160,180,0.35); padding-left: 2.5rem; }
         .text-description p { font-size: clamp(0.9rem,1.8vw,1rem); color: var(--mid-light); margin-bottom: 1.6rem; font-weight: 300; line-height: 1.9; }
         .text-description p:first-child { font-family: var(--font-display); font-size: clamp(1.2rem,2.5vw,1.5rem); font-style: italic; color: var(--near-white); }
 
-        /* ── PENUTUP ── */
-        .da { padding: clamp(5rem,12vw,9rem) 5%; background: var(--black); position: relative; }
-        .da::before { content: ''; position: absolute; top: 0; left: 5%; right: 5%; height: 1px; background: linear-gradient(90deg, transparent, rgba(200,184,154,0.2), transparent); }
-        .faq-container { max-width: 820px; margin: 0 auto; }
-        .faq-title { font-family: var(--font-display); font-size: clamp(1.8rem,4vw,2.8rem); text-align: center; color: var(--pure-white); margin-bottom: 3.5rem; font-weight: 300; letter-spacing: 4px; }
-        .faq-item { border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; margin-bottom: 1rem; overflow: hidden; background: var(--dark); transition: border-color 0.35s ease; }
-        .faq-item:hover, .faq-item.active { border-color: rgba(200,184,154,0.2); }
-        .faq-question { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem; cursor: pointer; color: var(--near-white); font-size: clamp(0.85rem,1.8vw,0.95rem); letter-spacing: 2px; text-transform: uppercase; font-weight: 400; user-select: none; }
-        .toggle-btn { font-size: 1.3rem; background: none; border: 1px solid rgba(255,255,255,0.1); color: var(--mid-light); cursor: pointer; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.4s var(--ease); flex-shrink: 0; font-weight: 300; }
-        .faq-item.active .toggle-btn { transform: rotate(45deg); background: var(--accent); color: var(--black); border-color: var(--accent); }
-        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.45s var(--ease); }
-        .faq-answer p { padding: 0 2rem 1.8rem; color: var(--mid-light); line-height: 1.9; font-weight: 300; font-size: clamp(0.88rem,1.8vw,0.96rem); }
-        .faq-item.active .faq-answer { max-height: 2000px; }
+        /* ── VIDEO SECTION ── */
+        .video-section { padding: clamp(5rem,12vw,9rem) 5%; background: var(--black); position: relative; }
+        .video-container { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1160px; margin: 0 auto; }
+        .video-wrapper { position: relative; border-radius: 14px; overflow: hidden; }
+        .video-wrapper::before {
+            content: ''; position: absolute; top: -10px; left: -10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(232,160,180,0.15); border-radius: 16px; pointer-events: none; z-index: 0;
+        }
+        .video-wrapper video {
+            width: 100%; display: block; border-radius: 14px;
+            position: relative; z-index: 1;
+            object-fit: cover;
+            max-height: 420px;
+        }
+        /* Mute button */
+        .mute-btn {
+            position: absolute; bottom: 16px; right: 16px; z-index: 10;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(18,10,14,0.72);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(232,160,180,0.35);
+            color: var(--accent-soft);
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            font-size: 1.05rem; transition: all 0.35s var(--ease);
+        }
+        .mute-btn:hover { background: var(--accent-deep); border-color: var(--rose); color: var(--pure-white); transform: scale(1.1); }
+        /* Pink gradient overlay on video bottom */
+        .video-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
+            background: linear-gradient(to top, rgba(18,10,14,0.5), transparent);
+            z-index: 2; border-radius: 0 0 14px 14px; pointer-events: none;
+        }
+        .video-text { padding-left: 1rem; }
+        .video-text .section-eyebrow { margin-bottom: 1.2rem; }
+        .video-text h2 { font-family: var(--font-display); font-size: clamp(1.8rem,4vw,3rem); font-weight: 300; color: var(--pure-white); line-height: 1.15; margin-bottom: 1.8rem; }
+        .video-text h2 em { color: var(--accent); font-style: italic; }
+        .video-text p { font-size: clamp(0.88rem,1.8vw,0.98rem); color: var(--mid-light); font-weight: 300; line-height: 1.95; margin-bottom: 1.2rem; }
+        .video-divider { width: 48px; height: 1px; background: linear-gradient(90deg, var(--accent), transparent); margin: 1.8rem 0; }
 
-        /* ── ENVELOPE SECTION ── */
-        .envelope-section { padding: clamp(5rem,12vw,9rem) 5%; background: var(--near-black); position: relative; }
-        .envelope-section::before { content: ''; position: absolute; top: 0; left: 5%; right: 5%; height: 1px; background: linear-gradient(90deg, transparent, rgba(200,184,154,0.2), transparent); }
+        /* ── PESAN (Message) SECTION ── */
+        .pesan-section { padding: clamp(5rem,12vw,9rem) 5%; background: var(--near-black); position: relative; }
+
+        .pesan-inner { max-width: 860px; margin: 0 auto; }
+        .pesan-card {
+            background: linear-gradient(135deg, rgba(36,18,24,0.9), rgba(28,12,20,0.95));
+            border: 1px solid rgba(232,160,180,0.18);
+            border-radius: 20px;
+            padding: clamp(2.5rem,6vw,4.5rem) clamp(2rem,5vw,4rem);
+            position: relative;
+            overflow: hidden;
+        }
+        .pesan-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), var(--rose), transparent);
+        }
+        .pesan-card::after {
+            content: '✿';
+            position: absolute; top: -40px; right: -20px;
+            font-size: 11rem; color: rgba(232,160,180,0.04);
+            font-family: serif; pointer-events: none; line-height: 1;
+        }
+        .pesan-eyebrow { display: block; font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+        .pesan-card h3 {
+            font-family: var(--font-display); font-size: clamp(1.6rem,3.5vw,2.4rem);
+            font-weight: 300; font-style: italic;
+            color: var(--pure-white); margin-bottom: 2.2rem; line-height: 1.2;
+        }
+        .pesan-card h3 span { color: var(--accent); }
+
+        .pesan-body { position: relative; z-index: 1; }
+        .pesan-body p {
+            font-size: clamp(0.92rem,1.9vw,1.05rem);
+            color: var(--mid-light); line-height: 2; font-weight: 300;
+            margin-bottom: 1.4rem;
+        }
+        .pesan-body p:last-child { margin-bottom: 0; }
+        .pesan-body .highlight {
+            color: var(--accent-soft); font-family: var(--font-display); font-style: italic; font-size: 1.1em;
+        }
+        .pesan-doa {
+            margin-top: 2rem; padding-top: 2rem;
+            border-top: 1px solid rgba(232,160,180,0.12);
+        }
+        .pesan-doa p {
+            font-family: var(--font-script);
+            font-size: clamp(1.1rem,2.5vw,1.45rem);
+            color: var(--accent-soft);
+            line-height: 2; font-weight: 400;
+        }
+        .pesan-ornament {
+            display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;
+        }
+        .pesan-ornament span { font-size: 0.8rem; color: var(--accent); letter-spacing: 3px; }
+        .pesan-ornament::before, .pesan-ornament::after {
+            content: ''; flex: 1; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(232,160,180,0.3));
+        }
+        .pesan-ornament::after { background: linear-gradient(270deg, transparent, rgba(232,160,180,0.3)); }
+
+        /* ── ENVELOPE / AMPLOP SECTION ── */
+        .envelope-section { padding: clamp(5rem,12vw,9rem) 5%; background: var(--black); position: relative; }
         .envelope-wrapper { max-width: 460px; margin: 0 auto; text-align: center; }
         .envelope-hint { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 2.5rem; display: block; }
 
-        /* CSS/SVG Envelope */
         .env-clickable {
             cursor: pointer; position: relative; width: 100%;
             transition: transform 0.45s var(--ease), filter 0.45s ease;
-            filter: drop-shadow(0 16px 48px rgba(0,0,0,0.6));
+            filter: drop-shadow(0 16px 48px rgba(180,80,110,0.3));
             display: block;
         }
         .env-clickable:hover {
             transform: translateY(-8px) scale(1.02);
-            filter: drop-shadow(0 28px 64px rgba(200,168,76,0.25));
+            filter: drop-shadow(0 28px 64px rgba(196,96,122,0.45));
         }
         .env-svg { width: 100%; display: block; overflow: visible; }
 
-        /* Pulse rings */
         .env-pulse-wrap { position: absolute; top: 62%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; }
-        .env-pulse-ring { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 90px; height: 55px; border-radius: 50%; border: 1px solid rgba(200,168,76,0.3); animation: envPulse 2.8s ease-out infinite; }
+        .env-pulse-ring { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 90px; height: 55px; border-radius: 50%; border: 1px solid rgba(232,160,180,0.4); animation: envPulse 2.8s ease-out infinite; }
         .env-pulse-ring:nth-child(2) { animation-delay: 0.93s; }
         .env-pulse-ring:nth-child(3) { animation-delay: 1.86s; }
         @keyframes envPulse { 0% { transform:translate(-50%,-50%) scale(1); opacity:0.7; } 100% { transform:translate(-50%,-50%) scale(3.5); opacity:0; } }
@@ -198,9 +312,8 @@
             background: rgba(0,0,0,0); pointer-events: none;
             transition: background 0.7s ease;
         }
-        #envOverlay.dark { background: rgba(0,0,0,0.9); pointer-events: all; }
+        #envOverlay.dark { background: rgba(10,4,8,0.92); pointer-events: all; }
 
-        /* Centered animated envelope during transition */
         #envStage {
             position: fixed; z-index: 1999;
             top: 50%; left: 50%;
@@ -213,61 +326,71 @@
         #envStage.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
         #envStage.hide { opacity: 0; transform: translate(-50%,-50%) scale(0.82); transition: opacity 0.4s ease, transform 0.4s ease; }
 
-        /* Flap rotate */
         #stageFlap {
-            transform-origin: 190px 20px;
-            transform-box: fill-box;
+            transform-origin: 230px 24px;
             transition: transform 1s cubic-bezier(0.4,0,0.2,1);
         }
         #stageFlap.open { transform: rotateX(178deg); }
 
-        /* Letter rising out */
         #envLetter {
             position: absolute;
             bottom: 34%; left: 50%;
             transform: translateX(-50%) translateY(10px);
             width: 68%;
-            background: linear-gradient(160deg, #fdfcf5, #ede5cc);
+            background: linear-gradient(160deg, #fff0f5, #fcdce6);
             border-radius: 3px;
             padding: 1rem 1.2rem 0.9rem;
             text-align: center;
             opacity: 0;
             transition: transform 0.75s var(--ease) 0.6s, opacity 0.55s ease 0.6s;
-            box-shadow: 0 6px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 6px 30px rgba(180,60,100,0.25);
             z-index: 3;
         }
         #envLetter.rise { transform: translateX(-50%) translateY(-145px); opacity: 1; }
-        .letter-star { display: block; color: #c8a84c; font-size: 0.65rem; letter-spacing: 4px; margin-bottom: 0.4rem; }
-        .letter-text { font-family: var(--font-display); font-size: 0.88rem; font-style: italic; color: #3a2e18; line-height: 1.5; }
+        .letter-star { display: block; color: var(--accent); font-size: 0.65rem; letter-spacing: 4px; margin-bottom: 0.4rem; }
+        .letter-text { font-family: var(--font-display); font-size: 0.88rem; font-style: italic; color: #5a1a2a; line-height: 1.5; }
 
         /* ── MODAL ── */
         .env-modal {
             display: none; position: fixed; z-index: 2000; inset: 0;
-            background: rgba(0,0,0,0.93); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+            background: rgba(10,4,8,0.95); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
             padding: 80px 20px 40px; text-align: center; overflow-y: auto;
             align-items: center; justify-content: center; flex-direction: column;
         }
         .env-modal.show { display: flex; }
         .env-modal-inner { display: flex; flex-direction: column; align-items: center; width: 100%; }
-        .env-modal img { width: 90%; max-width: 540px; margin-bottom: 2rem; border-radius: 14px; border: 1px solid rgba(200,184,154,0.12); box-shadow: 0 30px 80px rgba(0,0,0,0.7); animation: popIn 0.6s var(--ease); }
+        .env-modal img { width: 90%; max-width: 540px; margin-bottom: 2rem; border-radius: 14px; border: 1px solid rgba(232,160,180,0.15); box-shadow: 0 30px 80px rgba(180,60,100,0.3); animation: popIn 0.6s var(--ease); }
         @keyframes popIn { from { transform: scale(0.88) translateY(28px); opacity:0; } to { transform: scale(1) translateY(0); opacity:1; } }
-        .env-modal .caption h4 { font-family: var(--font-display); font-size: clamp(1.3rem,3vw,1.9rem); font-weight: 300; font-style: italic; letter-spacing: 2px; color: var(--pure-white); margin-bottom: 1rem; }
-        .env-modal .caption p { font-family: 'Dancing Script', cursive; color: var(--near-white); font-size: clamp(1.15rem,2.8vw,1.6rem); font-weight: 400; line-height: 2.1; max-width: 500px; margin: 0 auto; opacity: 0.9; letter-spacing: 0.3px; }
+        .env-modal .caption h4 { font-family: var(--font-display); font-size: clamp(1.3rem,3vw,1.9rem); font-weight: 300; font-style: italic; letter-spacing: 2px; color: var(--accent-soft); margin-bottom: 1rem; }
+        .env-modal .caption p { font-family: var(--font-script); color: var(--near-white); font-size: clamp(1.15rem,2.8vw,1.6rem); font-weight: 400; line-height: 2.1; max-width: 500px; margin: 0 auto; opacity: 0.9; letter-spacing: 0.3px; }
         .close-env {
             position: fixed; top: 20px; right: 20px;
-            color: var(--near-white); background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.12); border-radius: 50%;
+            color: var(--near-white); background: rgba(232,160,180,0.08);
+            border: 1px solid rgba(232,160,180,0.2); border-radius: 50%;
             width: 46px; height: 46px; display: flex; align-items: center; justify-content: center;
             font-size: 1.2rem; cursor: pointer; transition: all 0.35s var(--ease);
             z-index: 2001; backdrop-filter: blur(10px); font-family: var(--font-body);
         }
-        .close-env:hover { background: var(--accent); border-color: var(--accent); color: var(--black); transform: rotate(90deg); }
+        .close-env:hover { background: var(--accent-deep); border-color: var(--rose); color: var(--pure-white); transform: rotate(90deg); }
         .env-modal audio { display: none; }
 
+        /* ── FAQ / PENUTUP ── */
+        .da { padding: clamp(5rem,12vw,9rem) 5%; background: var(--near-black); position: relative; }
+        .faq-container { max-width: 820px; margin: 0 auto; }
+        .faq-title { font-family: var(--font-display); font-size: clamp(1.8rem,4vw,2.8rem); text-align: center; color: var(--pure-white); margin-bottom: 3.5rem; font-weight: 300; letter-spacing: 4px; }
+        .faq-item { border: 1px solid rgba(232,160,180,0.08); border-radius: 14px; margin-bottom: 1rem; overflow: hidden; background: var(--dark); transition: border-color 0.35s ease; }
+        .faq-item:hover, .faq-item.active { border-color: rgba(232,160,180,0.25); }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem; cursor: pointer; color: var(--near-white); font-size: clamp(0.85rem,1.8vw,0.95rem); letter-spacing: 2px; text-transform: uppercase; font-weight: 400; user-select: none; }
+        .toggle-btn { font-size: 1.3rem; background: none; border: 1px solid rgba(232,160,180,0.15); color: var(--mid-light); cursor: pointer; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.4s var(--ease); flex-shrink: 0; font-weight: 300; }
+        .faq-item.active .toggle-btn { transform: rotate(45deg); background: var(--accent-deep); color: var(--pure-white); border-color: var(--rose); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.45s var(--ease); }
+        .faq-answer p { padding: 0 2rem 1.8rem; color: var(--mid-light); line-height: 1.9; font-weight: 300; font-size: clamp(0.88rem,1.8vw,0.96rem); }
+        .faq-item.active .faq-answer { max-height: 2000px; }
+
         /* ── FOOTER ── */
-        footer { background: var(--black); border-top: 1px solid rgba(255,255,255,0.05); }
+        footer { background: var(--black); border-top: 1px solid rgba(232,160,180,0.06); }
         .footer-inner { max-width: 1160px; margin: 0 auto; padding: 4rem 5% 0; }
-        .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(232,160,180,0.06); }
         .footer-logo { font-family: var(--font-display); font-size: 1.4rem; font-style: italic; color: var(--accent); display: block; margin-bottom: 0.25rem; }
         .footer-logo-sub { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--mid); display: block; margin-bottom: 1.2rem; }
         .footer-brand p { font-size: 0.83rem; color: var(--mid-light); font-weight: 300; line-height: 1.85; max-width: 300px; }
@@ -279,16 +402,17 @@
         .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding: 2rem 5%; gap: 1rem; flex-wrap: wrap; }
         .footer-copy { font-size: 0.72rem; color: var(--mid); letter-spacing: 0.5px; }
         .footer-copy span { color: var(--accent); }
-        .footer-badge { font-size: 0.65rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--mid); border: 1px solid rgba(200,184,154,0.12); padding: 0.4rem 1rem; }
+        .footer-badge { font-size: 0.65rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--mid); border: 1px solid rgba(232,160,180,0.15); padding: 0.4rem 1rem; }
 
         /* ── RESPONSIVE ── */
         @media (max-width: 960px) {
-            .nav-links { position: fixed; inset: var(--nav-h) 0 0 0; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; background: rgba(10,10,10,0.98); backdrop-filter: blur(20px); transform: translateX(100%); transition: transform 0.45s var(--ease); }
+            .nav-links { position: fixed; inset: var(--nav-h) 0 0 0; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; background: rgba(18,10,14,0.98); backdrop-filter: blur(20px); transform: translateX(100%); transition: transform 0.45s var(--ease); }
             .nav-links.active { transform: translateX(0); }
             .nav-links a { font-size: 0.9rem; letter-spacing: 4px; }
             .burger { display: flex; }
-            .container { grid-template-columns: 1fr; gap: 3rem; }
+            .container, .video-container { grid-template-columns: 1fr; gap: 3rem; }
             .image-content::before { display: none; }
+            .video-wrapper::before { display: none; }
             .footer-top { grid-template-columns: 1fr 1fr; }
             .footer-brand { grid-column: 1 / -1; }
             .footer-brand p { max-width: 100%; }
@@ -299,6 +423,7 @@
             .text-description { padding-left: 1.5rem; }
             .faq-question { padding: 1.2rem 1.4rem; }
             .faq-answer p { padding: 0 1.4rem 1.5rem; }
+            .pesan-card { padding: 2rem 1.5rem; }
         }
     </style>
 </head>
@@ -306,10 +431,12 @@
 
     <!-- NAV -->
     <nav id="mainNav">
-        <div class="logo">Eid Mubarak</div>
+        <div class="logo">One More Step</div>
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
+            <li><a href="#video">Video</a></li>
+            <li><a href="#pesan">Notes</a></li>
             <li><a href="#penutup">Closing</a></li>
         </ul>
         <div class="burger"><div></div><div></div><div></div></div>
@@ -318,84 +445,138 @@
     <!-- HERO -->
     <section id="home" class="hero-section">
         <div class="hero-bg"></div>
+        <div class="hero-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
         <div class="hero-gradient"></div>
+        <div class="hero-shimmer"></div>
         <div class="content">
-            <span class="hero-eyebrow">1 Syawal 1446 H</span>
             <h2><span class="typewriter" id="heroTypewriter"></span><span class="typewriter-caret" id="heroCaret"></span></h2>
-            <p>Selamat Hari Raya Idul Fitri — semoga hari yang penuh berkah ini membawa kebahagiaan, ketenangan, dan hal-hal baik yang udah lama kamu tunggu-tunggu.</p>
+            <p>Hari ini bukan tentang jadi yang paling sempurna —
+tapi tentang ngelakuin yang terbaik dari apa yang kamu punya.
+
+Aku yakin kamu bisa. 🤍</p>
             <div class="buttons"><a href="#about" class="btn">Read More</a></div>
         </div>
     </section>
 
     <!-- ABOUT -->
     <section id="about" class="about-us">
+        <div class="section-divider"></div>
         <div class="main-content">
             <div class="title-wrapper" data-aos="fade-up">
-                <span class="section-eyebrow">The Holy Day</span>
-                <h1>What Is</h1>
-                <span class="birthday-text">Eid al-Fitr?</span>
+                <h1>FOR YOU</h1>
+                <span class="birthday-text">Today</span>
             </div>
             <div class="container">
                 <div class="image-content" data-aos="fade-right">
                     <img src="img/ChatGPT Image Feb 28, 2026, 11_49_36 AM.png" alt="Eid">
                 </div>
                 <div class="text-description" data-aos="fade-left">
-                    <p>For the ones who've been holding on — this day is for you too.</p>
-                    <p>Idul Fitri bukan cuma soal baju baru, opor ayam, atau amplop lebaran. It's about something quieter — kesempatan buat mulai lagi, dengan hati yang lebih ringan dari sebelumnya.</p>
-                    <p>Ramadan ngajarin kita nahan diri, dan Lebaran ngajarin kita buat <em>let go</em> — hal-hal yang udah kita genggam terlalu lama: rasa sakit, harapan yang nggak kesampaian, kata-kata yang nggak sempet keucap. Hari ini, semuanya boleh dilepas pelan-pelan.</p>
-                    <p>Minal 'aidin wal faizin — semoga kita semua kembali ke versi diri yang paling bersih, paling jujur, dan paling berani buat terus melangkah ke depan.</p>
+                    <p>For you who’ve put in the work — today is your time to show it.</p>
+                    <p>Oul, semangat buat hari ini yah, hari ini adalah hari di mana kamu nunjukin perjuangan dan persiapan kamu selama ini!</p>
+                   <p>Semoga semua hasil perjuangan kamu selama belajar selama ini bisa membuahkan hasil yang baik, dan apa yang kamu kerjakan hari ini berjalan dengan lancar.</p>
+                    <p>We hope you can show your best! <em>let's goooo oul.</em> semoga kamu mendapatkan hasil yang terbaik dan kamu bisa keterima di kampus impian kamu. do your best and good luck.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- PENUTUP -->
-    <section id="penutup" class="da">
-        <div class="faq-container">
-            <h2 class="faq-title" data-aos="fade-up">Klik tanda +</h2>
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
-                <div class="faq-question"><span>Halaman 1 — Buat Lo</span><button class="toggle-btn">+</button></div>
-                <div class="faq-answer"><p>Selamat Idul Fitri yaa — mohon maaf lahir dan batin. Gue nulis ini bukan buat bikin lo awkward atau apapun, tapi karena rasanya nggak bener kalau hari sebesar ini gue diem aja. Jadi ya, di hari yang katanya penuh maaf dan kebersihan hati ini — ini gue, jujur, dengan cara paling gue bisa.</p></div>
+    <!-- VIDEO SECTION -->
+    <section id="video" class="video-section">
+        <div class="section-divider"></div>
+        <div class="video-container">
+            <div class="video-wrapper" data-aos="fade-right">
+                <video id="mainVideo" autoplay loop muted playsinline>
+                    <source src="img/vt.mp4" type="video/mp4">
+                    <!-- Fallback: placeholder visual if no video loaded -->
+                </video>
+                <div class="video-overlay"></div>
+                <button class="mute-btn" id="muteBtn" onclick="toggleMute()" title="Toggle sound">
+                    🔇
+                </button>
             </div>
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
-                <div class="faq-question"><span>Halaman 2 — Yang Nggak Pernah Sempet Gue Bilang</span><button class="toggle-btn">+</button></div>
-                <div class="faq-answer"><p>Jujur, gue nggak nyesel suka sama lo. Walaupun responnya selalu ada aja cara buat nolak dengan cara yang paling halus sampai gue nggak bisa marah — yang ada malah gue senyum sendiri nggak karuan 😭. Entah kapan atau apakah ini bakal ada kelanjutannya, gue nggak tau. Tapi at least, gue udah jujur sama diri sendiri. Dan hari ini, di Lebaran yang katanya hari kemenangan — anggep aja ini kemenangan gue juga: berani ngerasain sesuatu yang nyata.</p></div>
-            </div>
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
-                <div class="faq-question"><span>Halaman 3 — Doa yang Paling Tulus</span><button class="toggle-btn">+</button></div>
-                <div class="faq-answer"><p>Terlepas dari semua hal di atas — ini doa yang paling serius dari gue buat lo. Semoga lo dimudahin masuk kampus yang lo tuju, semoga kampus itu buka pintu lebar-lebar buat lo, semoga semua begadang belajar, semua latihan soal, semua effort yang nggak keliatan orang lain itu terbayar lunas di hari pengumuman. Lo pantas dapetin itu. Gue percaya itu. Dan kalau Allah udah nentuin jalan buat lo di sana — nggak ada yang bisa ngalangin. Semoga ini jadi awal dari babak baru yang luar biasa buat lo. Oh iya satu lagi — semoga Allah juga berkenan nurunin hidayah buat lo biar mulai tertarik sama gue. Aamiin ya rabbal alamin 🤲😭 Good luck, jaga kesehatan, dan selamat Lebaran 🤍</p></div>
+            <div class="video-text" data-aos="fade-left">
+                <h2>Like the one<br>You posted on your<em>Tiktok</em></h2>
+                <div class="video-divider"></div>
+                <p>and it's fine</p>
+                <p>to fake it till u make it</p>
+                <p>till u do,</p>
+                <p>till it's true</p>
             </div>
         </div>
     </section>
 
-    <!-- ENVELOPE SECTION -->
-    <section class="envelope-section">
-        <div class="envelope-wrapper" data-aos="fade-up">
-            <span class="envelope-hint">Ada sesuatu buat kamu</span>
+    <!-- PESAN / MESSAGE SECTION -->
+    <section id="pesan" class="pesan-section">
+        <div class="section-divider"></div>
+        <div class="pesan-inner">
+            <div class="title-wrapper" data-aos="fade-up" style="margin-bottom: 3rem;">
+                <span class="section-eyebrow">For You</span>
+                <h1 style="font-family: var(--font-display); font-size: clamp(2rem,5vw,3.5rem); font-weight:300; color:var(--pure-white); letter-spacing:4px; text-transform:uppercase;">A note &amp; A prayer</span></h1>
+            </div>
+            <div class="pesan-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="pesan-ornament"><span>✿</span></div>
+                <span class="pesan-eyebrow">A note</span>
+                <h3>Buat kamu — yang lagi berjuang<br>dengan <span>caramu sendiri</span></h3>
 
-            <!-- Pure CSS/SVG Envelope -->
+                <div class="pesan-body">
+                    <p>
+                        Okey Oul, kenalin aku Dimas. Orang yang ngechat kamu hari jumat dan kamu bales hari senin. Orang yang ngajak kamu jalan dari bulan maret dan masih belum dibales sampe sekarang.
+                    </p>
+                    <p>
+                        Terlepas dari semua hal di atas — ini doa yang paling serius dari aku buat kamu. Semoga kamu dimudahin masuk kampus yang kamu tuju, semoga kampus itu buka pintu lebar-lebar buat kamu, semoga semua begadang belajar, semua latihan soal, semua effort yang nggak keliatan orang lain itu <span class="highlight">terbayar lunas di hari yang akan datang.</span> Kamu pantas dapetin itu. Aku percaya itu.
+                    </p>
+                    <p>
+                        Kalau Allah udah nentuin jalan buat kamu di sana — nggak ada yang bisa ngalangin. Semoga ini jadi awal dari babak baru yang luar biasa buat kamu. Jaga kesehatan, keep growing, dan terus percaya sama prosesnya 🌸
+                    </p>
+                    <p>
+                        Aku harap kamu ga keberatan kalau aku bikin ini, perlu kamu tau, I made this just because we’re just friends😉
+                    </p>
+
+                    <div class="pesan-doa">
+                         <p>May everything go smoothly,</p>
+            <p>may you stay calm and focused,</p>
+            <p>and may all your efforts lead you to the campus you’ve been aiming for.</p>
+            <p>Ameen 🤲</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- ENVELOPE SECTION -->
+     <section id="penutup"class="penutup-section">
+    <section class="envelope-section">
+        <div class="section-divider"></div>
+        <div class="envelope-wrapper" data-aos="fade-up">
+            <span class="envelope-hint">Open this</span>
+
             <div class="env-clickable" onclick="startEnvelopeAnim()">
-                <!-- Pulse rings -->
                 <div class="env-pulse-wrap">
                     <div class="env-pulse-ring"></div>
                     <div class="env-pulse-ring"></div>
                     <div class="env-pulse-ring"></div>
                 </div>
+                <!-- Pink envelope SVG -->
                 <svg class="env-svg" viewBox="0 0 460 290" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="g-body" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%"   stop-color="#1c1709"/>
-                            <stop offset="45%"  stop-color="#2b1f0d"/>
-                            <stop offset="100%" stop-color="#161209"/>
+                            <stop offset="0%"   stop-color="#2e0e1a"/>
+                            <stop offset="45%"  stop-color="#3d1422"/>
+                            <stop offset="100%" stop-color="#200a12"/>
                         </linearGradient>
                         <linearGradient id="g-flap" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%"   stop-color="#c8a030"/>
-                            <stop offset="40%"  stop-color="#e8cc6a"/>
-                            <stop offset="100%" stop-color="#a87820"/>
+                            <stop offset="0%"   stop-color="#e8a0b4"/>
+                            <stop offset="40%"  stop-color="#f2c4d0"/>
+                            <stop offset="100%" stop-color="#c4607a"/>
                         </linearGradient>
                         <linearGradient id="g-bottom" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%"   stop-color="#231a09"/>
-                            <stop offset="100%" stop-color="#120e05"/>
+                            <stop offset="0%"   stop-color="#350f1d"/>
+                            <stop offset="100%" stop-color="#1c0810"/>
                         </linearGradient>
                         <filter id="f-glow" x="-30%" y="-30%" width="160%" height="160%">
                             <feGaussianBlur stdDeviation="3" result="blur"/>
@@ -404,12 +585,11 @@
                     </defs>
 
                     <!-- Body -->
-                    <rect x="1" y="24" width="458" height="264" rx="10" fill="url(#g-body)" stroke="#c8a030" stroke-width="1.5"/>
-                    <!-- Inner border -->
-                    <rect x="10" y="33" width="440" height="246" rx="7" fill="none" stroke="rgba(200,160,48,0.18)" stroke-width="1"/>
+                    <rect x="1" y="24" width="458" height="264" rx="10" fill="url(#g-body)" stroke="#e8a0b4" stroke-width="1.5"/>
+                    <rect x="10" y="33" width="440" height="246" rx="7" fill="none" stroke="rgba(232,160,180,0.18)" stroke-width="1"/>
 
                     <!-- Corner ornaments -->
-                    <g stroke="#c8a030" stroke-width="1" opacity="0.55">
+                    <g stroke="#e8a0b4" stroke-width="1" opacity="0.55">
                         <line x1="20" y1="43" x2="36" y2="43"/>
                         <line x1="20" y1="43" x2="20" y2="59"/>
                         <line x1="440" y1="43" x2="424" y2="43"/>
@@ -421,26 +601,27 @@
                     </g>
 
                     <!-- Bottom V fold -->
-                    <polygon points="1,288 230,178 459,288" fill="url(#g-bottom)" stroke="#c8a030" stroke-width="1"/>
+                    <polygon points="1,288 230,178 459,288" fill="url(#g-bottom)" stroke="#e8a0b4" stroke-width="1"/>
 
                     <!-- Side fold lines -->
-                    <line x1="1"   y1="24" x2="230" y2="158" stroke="rgba(200,160,48,0.25)" stroke-width="1"/>
-                    <line x1="459" y1="24" x2="230" y2="158" stroke="rgba(200,160,48,0.25)" stroke-width="1"/>
+                    <line x1="1"   y1="24" x2="230" y2="158" stroke="rgba(232,160,180,0.25)" stroke-width="1"/>
+                    <line x1="459" y1="24" x2="230" y2="158" stroke="rgba(232,160,180,0.25)" stroke-width="1"/>
 
-                    <!-- Wax seal -->
-                    <circle cx="230" cy="182" r="27" fill="#7a1010" filter="url(#f-glow)" stroke="#c8a030" stroke-width="2"/>
-                    <circle cx="230" cy="182" r="20" fill="none" stroke="rgba(200,160,48,0.35)" stroke-width="1"/>
-                    <text x="230" y="188" text-anchor="middle" fill="#e8cc6a" font-size="18" font-family="Georgia,serif">✦</text>
+                    <!-- Wax seal — rose pink -->
+                    <circle cx="230" cy="182" r="27" fill="#8a1535" filter="url(#f-glow)" stroke="#e8a0b4" stroke-width="2"/>
+                    <circle cx="230" cy="182" r="20" fill="none" stroke="rgba(232,160,180,0.35)" stroke-width="1"/>
+                    <text x="230" y="188" text-anchor="middle" fill="#f2c4d0" font-size="16" font-family="Georgia,serif">✿</text>
 
                     <!-- Top flap -->
-                    <polygon points="1,24 230,150 459,24" fill="url(#g-flap)" stroke="#c8a030" stroke-width="1" opacity="0.96"/>
+                    <polygon points="1,24 230,150 459,24" fill="url(#g-flap)" stroke="#e8a0b4" stroke-width="1" opacity="0.95"/>
                     <!-- Flap shine -->
-                    <polygon points="80,24 230,128 310,24" fill="rgba(255,240,190,0.06)"/>
+                    <polygon points="80,24 230,128 310,24" fill="rgba(255,220,235,0.08)"/>
                 </svg>
             </div>
-            <span class="env-tap-label">✦ &nbsp; Tap untuk buka &nbsp; ✦</span>
+            <span class="env-tap-label">✿ &nbsp; Tap to open &nbsp; ✿</span>
         </div>
     </section>
+     </section>
 
     <!-- TRANSITION OVERLAY + ANIMATED ENVELOPE -->
     <div id="envOverlay"></div>
@@ -448,43 +629,40 @@
     <div id="envStage">
         <div style="position:relative;">
             <svg viewBox="0 0 460 290" xmlns="http://www.w3.org/2000/svg"
-                 style="width:100%;display:block;overflow:visible;filter:drop-shadow(0 24px 70px rgba(0,0,0,0.85))">
+                 style="width:100%;display:block;overflow:visible;filter:drop-shadow(0 24px 70px rgba(180,60,100,0.6))">
                 <defs>
                     <linearGradient id="sg-body" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%"   stop-color="#1c1709"/>
-                        <stop offset="45%"  stop-color="#2b1f0d"/>
-                        <stop offset="100%" stop-color="#161209"/>
+                        <stop offset="0%"   stop-color="#2e0e1a"/>
+                        <stop offset="45%"  stop-color="#3d1422"/>
+                        <stop offset="100%" stop-color="#200a12"/>
                     </linearGradient>
                     <linearGradient id="sg-flap" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%"   stop-color="#c8a030"/>
-                        <stop offset="40%"  stop-color="#e8cc6a"/>
-                        <stop offset="100%" stop-color="#a87820"/>
+                        <stop offset="0%"   stop-color="#e8a0b4"/>
+                        <stop offset="40%"  stop-color="#f2c4d0"/>
+                        <stop offset="100%" stop-color="#c4607a"/>
                     </linearGradient>
                 </defs>
-                <rect x="1" y="24" width="458" height="264" rx="10" fill="url(#sg-body)" stroke="#c8a030" stroke-width="1.5"/>
-                <rect x="10" y="33" width="440" height="246" rx="7" fill="none" stroke="rgba(200,160,48,0.18)" stroke-width="1"/>
-                <g stroke="#c8a030" stroke-width="1" opacity="0.55">
+                <rect x="1" y="24" width="458" height="264" rx="10" fill="url(#sg-body)" stroke="#e8a0b4" stroke-width="1.5"/>
+                <rect x="10" y="33" width="440" height="246" rx="7" fill="none" stroke="rgba(232,160,180,0.18)" stroke-width="1"/>
+                <g stroke="#e8a0b4" stroke-width="1" opacity="0.55">
                     <line x1="20" y1="43" x2="36" y2="43"/><line x1="20" y1="43" x2="20" y2="59"/>
                     <line x1="440" y1="43" x2="424" y2="43"/><line x1="440" y1="43" x2="440" y2="59"/>
                     <line x1="20" y1="278" x2="36" y2="278"/><line x1="20" y1="278" x2="20" y2="262"/>
                     <line x1="440" y1="278" x2="424" y2="278"/><line x1="440" y1="278" x2="440" y2="262"/>
                 </g>
-                <polygon points="1,288 230,178 459,288" fill="#120e05" stroke="#c8a030" stroke-width="1"/>
-                <line x1="1"   y1="24" x2="230" y2="158" stroke="rgba(200,160,48,0.25)" stroke-width="1"/>
-                <line x1="459" y1="24" x2="230" y2="158" stroke="rgba(200,160,48,0.25)" stroke-width="1"/>
-                <circle cx="230" cy="182" r="27" fill="#7a1010" stroke="#c8a030" stroke-width="2"/>
-                <circle cx="230" cy="182" r="20" fill="none" stroke="rgba(200,160,48,0.35)" stroke-width="1"/>
-                <text x="230" y="188" text-anchor="middle" fill="#e8cc6a" font-size="18" font-family="Georgia,serif">✦</text>
-                <!-- Animated flap -->
+                <polygon points="1,288 230,178 459,288" fill="#1c0810" stroke="#e8a0b4" stroke-width="1"/>
+                <line x1="1"   y1="24" x2="230" y2="158" stroke="rgba(232,160,180,0.25)" stroke-width="1"/>
+                <line x1="459" y1="24" x2="230" y2="158" stroke="rgba(232,160,180,0.25)" stroke-width="1"/>
+                <circle cx="230" cy="182" r="27" fill="#8a1535" stroke="#e8a0b4" stroke-width="2"/>
+                <circle cx="230" cy="182" r="20" fill="none" stroke="rgba(232,160,180,0.35)" stroke-width="1"/>
+                <text x="230" y="188" text-anchor="middle" fill="#f2c4d0" font-size="16" font-family="Georgia,serif">✿</text>
                 <g id="stageFlap" style="transform-origin:230px 24px; transition: transform 1s cubic-bezier(0.4,0,0.2,1);">
-                    <polygon points="1,24 230,150 459,24" fill="url(#sg-flap)" stroke="#c8a030" stroke-width="1" opacity="0.96"/>
+                    <polygon points="1,24 230,150 459,24" fill="url(#sg-flap)" stroke="#e8a0b4" stroke-width="1" opacity="0.96"/>
                 </g>
             </svg>
 
-            <!-- Letter rising from envelope -->
             <div id="envLetter">
-                <span class="letter-star">✦ &nbsp; ✦ &nbsp; ✦</span>
-                <p class="letter-text">Eid Mubarak 🤍</p>
+                <span class="letter-star">✿ &nbsp; ✿ &nbsp; ✿</span>
             </div>
         </div>
     </div>
@@ -494,11 +672,10 @@
         <button class="close-env" onclick="closeEnvelope()">&times;</button>
         <div class="env-modal-inner">
             <img src="img/pict.png" alt="Surprise"
-                 onerror="this.style.minHeight='300px';this.style.background='linear-gradient(135deg,#1a1a14,#2a2516)';this.style.display='block';">
+                 onerror="this.style.minHeight='300px';this.style.background='linear-gradient(135deg,#1a0814,#2a0e1c)';this.style.display='block';">
             <div class="caption">
-                <h4>Eid Mubarak 🤍</h4>
                 <p>I'll lead you to my life</p>
-                <p> Through the finest hour of my life</p>
+                <p>Through the finest hour of my life</p>
                 <p>(Through the finest hour of my life)</p>
                 <p>You my light guiding me</p>
                 <p>Through the darkest hour of my life</p>
@@ -515,33 +692,38 @@
     </div>
 
     <!-- FOOTER -->
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <span class="footer-logo">Eid Mubarak</span>
-                    <span class="footer-logo-sub">1 Syawal · 1446 Hijriah</span>
-                    <p>A humble page to celebrate the joy of Eid al-Fitr and share warm wishes with everyone near and far. May this blessed day bring peace to all.</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Navigate</h4>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Eid</a></li>
-                        <li><a href="#penutup">Closing Notes</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>The Day</h4>
-                    <p>Eid al-Fitr<br>1 Syawal 1446 H<br><br>End of Ramadan<br>Month of Shawwal</p>
-                </div>
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="footer-logo">UTBK 2026</span>
+                <span class="footer-logo-sub">One Step Ahead</span>
+                <p>A simple page to support someone who's about to take an important step. Wishing a smooth process and the best possible outcome.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigate</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#video">Message</a></li>
+                    <li><a href="#pesan">Notes</a></li>
+                    <li><a href="#penutup">Closing</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>The Day</h4>
+                <p>UTBK Day<br>Stay Calm<br><br>Focus · Execute<br>Trust Your Preparation</p>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p class="footer-copy">© 1446 H · Eid al-Fitr · Made with <span>♥</span></p>
-            <div class="footer-badge">Eid Mubarak</div>
-        </div>
-    </footer>
+    </div>
+
+    <div class="footer-bottom">
+        <p class="footer-copy">© 2026 · UTBK · Made with <span>♥</span></p>
+        <div class="footer-badge">Good Luck</div>
+    </div>
+</footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
@@ -561,7 +743,7 @@
         (function(){
             const el = document.getElementById('heroTypewriter');
             const caret = document.getElementById('heroCaret');
-            const text = 'Happy Eid Mubarak';
+            const text = 'Good Luck for UTBK Oul';
             const para = document.querySelector('.content p');
             const btns = document.querySelector('.buttons');
             let i = 0;
@@ -577,6 +759,21 @@
             setTimeout(type, 700);
         })();
 
+        // ── VIDEO MUTE TOGGLE ──
+        function toggleMute() {
+            const video = document.getElementById('mainVideo');
+            const btn = document.getElementById('muteBtn');
+            if (video.muted) {
+                video.muted = false;
+                btn.textContent = '🔊';
+                btn.title = 'Mute';
+            } else {
+                video.muted = true;
+                btn.textContent = '🔇';
+                btn.title = 'Unmute';
+            }
+        }
+
         // ── ENVELOPE ANIMATION SEQUENCE ──
         function startEnvelopeAnim() {
             const overlay = document.getElementById('envOverlay');
@@ -586,10 +783,8 @@
 
             document.body.style.overflow = 'hidden';
 
-            // Step 1 — darken background
             overlay.classList.add('dark');
 
-            // Step 2 — envelope pops up from center (scale 0.5 → 1)
             stage.style.display = 'block';
             stage.style.opacity = '0';
             stage.style.transform = 'translate(-50%,-50%) scale(0.5)';
@@ -601,13 +796,9 @@
                 stage.style.transform = 'translate(-50%,-50%) scale(1)';
             }));
 
-            // Step 3 — flap opens (rotates backward)
             setTimeout(() => { flap.style.transform = 'rotateX(178deg)'; }, 750);
-
-            // Step 4 — letter rises from envelope
             setTimeout(() => { letter.classList.add('rise'); }, 1200);
 
-            // Step 5 — fade envelope out, open modal
             setTimeout(() => {
                 stage.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
                 stage.style.opacity    = '0';
@@ -617,7 +808,6 @@
             }, 2100);
 
             setTimeout(() => {
-                // Reset stage for next open
                 stage.style.display = 'none';
                 flap.style.transition = 'none';
                 flap.style.transform  = 'rotateX(0deg)';
@@ -625,7 +815,6 @@
                 overlay.classList.remove('dark');
                 overlay.style.background = '';
 
-                // Show modal + play audio
                 const modal = document.getElementById('envModal');
                 const audio = document.getElementById('envAudio');
                 modal.classList.add('show');
